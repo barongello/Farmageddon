@@ -1,0 +1,13 @@
+{
+  "compilerOptions": {
+    "allowJs": true,
+    "allowSyntheticDefaultImports": true,
+    "module": "NodeNext",
+    "moduleResolution": "nodenext",
+    "noImplicitAny": true,
+    "target": "ES2020",
+    "typeRoots": ["node_modules/@types", "node_modules/phaser/types", "node_modules/vue/dist"],
+    "types": ["phaser", "vue"]
+  },
+  "files": ["index.ts"]
+}

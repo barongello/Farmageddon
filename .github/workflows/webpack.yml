@@ -1,0 +1,54 @@
+name: Build with WebPack
+
+on:
+  push:
+    branches: ['main']
+  pull_request:
+    branches: ['main']
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    strategy:
+      matrix:
+        node-version: [20.x]
+
+    steps:
+      - name: Checking out
+        uses: actions/checkout@v4
+
+      - name: Use Node.js ${{ matrix.node-version }}
+        uses: actions/setup-node@v4
+        with:
+          node-version: ${{ matrix.node-version }}
+
+      - name: Installing dependencies
+        run: |
+          npm install
+
+      - name: Building
+        run: |
+          npx webpack --mode=production --node-env=production
+
+      - name: Cleaning
+        run: |
+          shopt -s extglob
+          shopt -s dotglob
+          rm -rf !(.git|dist)
+          mv dist/* .
+          rm -rf dist
+
+      - name: Commiting
+        run: |
+          git config --local user.name "GitHub Actions"
+          git config --local user.email "git@github.com"
+          git add .
+          git commit -m "Build"
+
+      - name: Pushing
+        uses: ad-m/github-push-action@master
+        with:
+          branch: dist
+          github_token: ${{ secrets.GITHUB_TOKEN }}
+          force: true

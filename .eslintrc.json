@@ -1,0 +1,42 @@
+{
+  "root": true,
+  "parser": "@typescript-eslint/parser",
+  "extends": ["airbnb-base", "plugin:node/recommended", "prettier", "plugin:@typescript-eslint/recommended"],
+  "plugins": ["@typescript-eslint", "prettier"],
+  "rules": {
+    "prettier/prettier": "error",
+    "no-unused-vars": "error",
+    "no-console": "warn",
+    "func-names": "off",
+    "no-new": "off",
+    "linebreak-style": ["error", "unix"],
+    "no-restricted-syntax": "off",
+    "object-shorthand": "error",
+    "class-methods-use-this": "error",
+    "nonblock-statement-body-position": ["error", "below"],
+    "node/no-unsupported-features/es-syntax": ["error", { "version": ">=20.0.0", "ignores": ["modules"] }],
+    "node/no-missing-import": [
+      "error",
+      {
+        "tryExtensions": [".js", ".ts", ".json"]
+      }
+    ],
+    "import/extensions": [
+      "error",
+      "ignorePackages",
+      {
+        "js": "never",
+        "mjs": "never",
+        "ts": "never"
+      }
+    ]
+  },
+  "settings": {
+    "import/resolver": {
+      "node": {
+        "extensions": [".js", ".ts", ".json"]
+      }
+    },
+    "import/extensions": [".js", ".ts"]
+  }
+}
